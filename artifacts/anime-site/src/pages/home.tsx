@@ -160,21 +160,22 @@ export default function Home() {
             <HeroSlide key={slides[slide].id} anime={slides[slide]} />
           </AnimatePresence>
 
-          <button
-            onClick={prev}
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center border border-white/20 bg-black/50 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all"
-            aria-label="Previous"
-          >
-            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
-
-          <button
-            onClick={next}
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center border border-white/20 bg-black/50 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all"
-            aria-label="Next"
-          >
-            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
+          <div className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2">
+            <button
+              onClick={prev}
+              className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center border border-white/20 bg-black/50 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all"
+              aria-label="Previous"
+            >
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+            <button
+              onClick={next}
+              className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center border border-white/20 bg-black/50 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all"
+              aria-label="Next"
+            >
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+          </div>
 
           <div className="relative z-10 h-full flex items-end pb-10 sm:pb-12 px-8 sm:px-14">
             <HeroText anime={slides[slide]} episodeId={firstEpisodeId} direction={direction} />
