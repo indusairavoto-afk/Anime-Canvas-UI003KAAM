@@ -48,9 +48,9 @@ function HeroText({ anime, episodeId, direction }: { anime: Anime; episodeId?: n
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -14 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-xl"
+        className="w-full max-w-xl"
       >
-        <div className="flex items-center gap-2 mb-3 sm:mb-4">
+        <div className="flex flex-wrap items-center gap-2 mb-2 sm:mb-4">
           <span className="flex items-center gap-1 text-[11px] font-bold text-yellow-400">
             <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
             {anime.rating.toFixed(1)}
@@ -61,24 +61,24 @@ function HeroText({ anime, episodeId, direction }: { anime: Anime; episodeId?: n
             <span className="text-[9px] font-mono bg-white text-black px-2 py-0.5 uppercase tracking-wider font-bold">Trending</span>
           )}
         </div>
-        <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl leading-[0.95] text-white mb-2 sm:mb-3 line-clamp-2">{anime.title}</h1>
-        <p className="hidden sm:block text-white/60 text-sm leading-relaxed mb-5 sm:mb-6 line-clamp-2 max-w-md">{anime.description}</p>
+        <h1 className="font-serif text-2xl sm:text-5xl lg:text-6xl leading-tight sm:leading-[0.95] text-white mb-2 sm:mb-3 line-clamp-2">{anime.title}</h1>
+        <p className="text-white/55 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-6 line-clamp-2 sm:line-clamp-2 max-w-sm sm:max-w-md">{anime.description}</p>
         <div className="flex gap-2 sm:gap-3">
           {episodeId ? (
             <Link href={`/watch/${episodeId}`}>
-              <button className="flex items-center gap-2 bg-white text-black px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-bold uppercase tracking-widest hover:bg-white/90 transition-colors">
-                <Play className="w-3.5 h-3.5 fill-black" /> Watch Now
+              <button className="flex items-center gap-1.5 sm:gap-2 bg-white text-black px-4 sm:px-7 py-2 sm:py-3 text-[11px] sm:text-sm font-bold uppercase tracking-widest hover:bg-white/90 transition-colors">
+                <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-black" /> Watch Now
               </button>
             </Link>
           ) : (
             <Link href={`/anime/${anime.id}`}>
-              <button className="flex items-center gap-2 bg-white text-black px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-bold uppercase tracking-widest hover:bg-white/90 transition-colors">
-                <Play className="w-3.5 h-3.5 fill-black" /> Watch Now
+              <button className="flex items-center gap-1.5 sm:gap-2 bg-white text-black px-4 sm:px-7 py-2 sm:py-3 text-[11px] sm:text-sm font-bold uppercase tracking-widest hover:bg-white/90 transition-colors">
+                <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-black" /> Watch Now
               </button>
             </Link>
           )}
           <Link href={`/anime/${anime.id}`}>
-            <button className="flex items-center gap-2 border border-white/25 text-white px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-medium uppercase tracking-widest hover:bg-white/5 transition-colors">
+            <button className="flex items-center gap-1.5 sm:gap-2 border border-white/25 text-white px-4 sm:px-7 py-2 sm:py-3 text-[11px] sm:text-sm font-medium uppercase tracking-widest hover:bg-white/5 transition-colors">
               Details
             </button>
           </Link>
@@ -146,10 +146,10 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white">
       {trendingLoading ? (
-        <div className="w-full aspect-[1105/443] bg-zinc-950 animate-pulse" />
+        <div className="w-full h-[520px] sm:aspect-[1105/443] sm:h-auto bg-zinc-950 animate-pulse" />
       ) : slides.length > 0 ? (
         <section
-          className="relative w-full aspect-[1105/443] overflow-hidden touch-pan-y"
+          className="relative w-full h-[520px] sm:h-auto sm:aspect-[1105/443] overflow-hidden touch-pan-y"
           data-testid="section-featured"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -160,24 +160,25 @@ export default function Home() {
             <HeroSlide key={slides[slide].id} anime={slides[slide]} />
           </AnimatePresence>
 
-          <div className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2">
+          {/* Nav buttons — hidden on mobile (swipe to navigate) */}
+          <div className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 hidden sm:flex flex-col gap-2">
             <button
               onClick={prev}
-              className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center border border-white/20 bg-black/50 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all"
+              className="w-11 h-11 flex items-center justify-center border border-white/20 bg-black/50 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all"
               aria-label="Previous"
             >
-              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={next}
-              className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center border border-white/20 bg-black/50 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all"
+              className="w-11 h-11 flex items-center justify-center border border-white/20 bg-black/50 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/50 transition-all"
               aria-label="Next"
             >
-              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="relative z-10 h-full flex items-end pb-10 sm:pb-12 px-8 sm:px-14">
+          <div className="relative z-10 h-full flex items-end pb-14 sm:pb-12 px-5 sm:px-14">
             <HeroText anime={slides[slide]} episodeId={firstEpisodeId} direction={direction} />
           </div>
 
@@ -185,7 +186,8 @@ export default function Home() {
             {String(slide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </div>
 
-          <div className="absolute bottom-3 sm:bottom-4 left-0 right-0 z-20 flex items-center justify-center gap-1.5">
+          {/* Slide dots */}
+          <div className="absolute bottom-4 sm:bottom-4 left-5 sm:left-0 sm:right-0 z-20 flex items-center sm:justify-center gap-1.5">
             {slides.map((_, i) => (
               <button
                 key={i}
@@ -206,6 +208,10 @@ export default function Home() {
                 )}
               </button>
             ))}
+            {/* Mobile: slide counter on the right */}
+            <span className="sm:hidden ml-auto text-[10px] font-mono text-white/40 tracking-widest pr-2">
+              {String(slide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+            </span>
           </div>
         </section>
       ) : null}
